@@ -1,5 +1,4 @@
-# tajik-ai-assistant
-An open-source AI assistant for the Tajik language.
+
 
 <!DOCTYPE html>
 <html lang="tg">
