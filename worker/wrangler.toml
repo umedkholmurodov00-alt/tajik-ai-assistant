@@ -1,0 +1,6 @@
+name = "tiny-queen-fe75"
+main = "worker.js"
+compatibility_date = "2026-12-19"
+
+[observability]
+enabled = true
