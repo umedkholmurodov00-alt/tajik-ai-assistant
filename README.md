@@ -100,19 +100,40 @@
   </main>
 
   <script>
-    function askAI() {
-      const question = document.getElementById("question").value;
-      const answer = document.getElementById("answer");
+    
+<script>
+async function askAI() {
+  const question = document.getElementById("question").value.trim();
+  const answer = document.getElementById("answer");
 
-      if (question.trim() === "") {
-        answer.innerText = "Лутфан савол нависед.";
-        return;
+  if (!question) {
+    answer.innerText = "Лутфан савол нависед.";
+    return;
+  }
+
+  answer.innerText = "Интизор шавед...";
+
+  try {
+    const response = await fetch(
+      "https://tiny-queen-fe75.umedkholmurod00.workers.dev/",
+      {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({question})
       }
+    );
 
-      answer.innerText =
-        "Саволи шумо қабул шуд: " + question +
-        ". Пайвасти зеҳни сунъӣ дар қадами оянда илова мешавад.";
-    }
+    const data = await response.json();
+
+    if (!response.ok) throw new Error(data.error);
+
+    answer.innerText = data.answer;
+  } catch (error) {
+    answer.innerText = "Хато: " + error.message;
+  }
+}
+</script>
+
   </script>
 
 </body>
