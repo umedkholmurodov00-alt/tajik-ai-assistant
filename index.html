@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="tg">
 <head>
@@ -30,6 +31,7 @@ input {
   border: none;
   margin: 15px 0;
   font-size: 16px;
+  box-sizing: border-box;
 }
 button {
   padding: 13px 25px;
@@ -42,34 +44,62 @@ button {
 #answer {
   margin-top: 20px;
   line-height: 1.7;
+  white-space: pre-wrap;
 }
 </style>
 </head>
 <body>
 <header>
-<h1>🇹🇯 Tajik AI Assistant</h1>
+<h1>Tajik AI Assistant</h1>
 <p>Ёвари зеҳни сунъии тоҷикӣ</p>
 </header>
 <main>
 <div class="chat">
-<h2>Салом! 👋</h2>
+<h2>Салом!</h2>
 <p>Ба ман саволи худро нависед.</p>
 <input id="question" placeholder="Саволи шумо...">
 <br>
-<button onclick="askAI()">Фиристодан</button>
+<button id="send" onclick="askAI()">Фиристодан</button>
 <div id="answer"></div>
 </div>
 </main>
+
 <script>
-function askAI() {
-  const q = document.getElementById("question").value;
+async function askAI() {
+  const q = document.getElementById("question").value.trim();
   const answer = document.getElementById("answer");
-  if (!q.trim()) {
+  const button = document.getElementById("send");
+
+  if (!q) {
     answer.innerText = "Лутфан савол нависед.";
     return;
   }
-  answer.innerText = "Саволи шумо қабул шуд: " + q +
-    ". Пайвасти AI дар қадами оянда илова мешавад.";
+
+  button.disabled = true;
+  answer.innerText = "Лутфан интизор шавед...";
+
+  try {
+    const response = await fetch(
+      "https://tiny-queen-fe75.umedkholmurod00.workers.dev/",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question: q })
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Хатои сервер.");
+    }
+
+    answer.innerText = data.answer || "Ҷавоб гирифта нашуд.";
+  } catch (error) {
+    answer.innerText = "Хато: " + error.message;
+  } finally {
+    button.disabled = false;
+  }
 }
 </script>
 </body>
